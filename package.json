@@ -1,5 +1,5 @@
 {
-  "name": "playwright-saucedemo",
+  "name": "e2e-playwright-typescript",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",

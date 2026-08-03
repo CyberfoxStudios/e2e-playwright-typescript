@@ -1,0 +1,7 @@
+//Configuration for TypeScript
+{
+    "compilerOptions": {
+        "types": ["node"],
+        "strict": true
+    }
+}
