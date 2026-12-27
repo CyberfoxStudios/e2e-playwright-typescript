@@ -1,0 +1,12 @@
+#Simple workflow to ensure everything is set up right
+name: Download and List
+on: push
+
+jobs:
+    listFiles: #sets up the repo on a fresh linux machine
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out the repo
+              uses: actions/checkout@v6
+            - name: List the repo files
+              run: ls
