@@ -1,12 +1,27 @@
-#Simple workflow to ensure everything is set up right
-name: Download and List
+#sets up the repo on a fresh linux machine, 
+#runs playwright tests on it, saves report
+name: Run Playwright Tests on Push
 on: push
 
 jobs:
-    listFiles: #sets up the repo on a fresh linux machine
+    test:
         runs-on: ubuntu-latest
         steps:
             - name: Check out the repo
               uses: actions/checkout@v6
-            - name: List the repo files
-              run: ls
+            - name: Set up Node
+              uses: actions/setup-node@v6
+              with: 
+                node-version: lts/*
+            - name: Install packages
+              run: npm ci
+            - name: Install Playwright browsers
+              run: npx playwright install --with-deps
+            - name: Run tests
+              run: npm test
+            - name: Save report
+              if: ${{ !cancelled() }} #ensures we keep the report if run passes or fails
+              uses: actions/upload-artifact@v5
+              with:
+                name: playwright-report
+                path: playwright-report/
